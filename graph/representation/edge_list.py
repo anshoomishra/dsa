@@ -24,8 +24,8 @@ class Graph:
 
 
 if __name__ == "__main__":
-    array_list = [[0,1],[1,2],[2,3],[2,0]]
-    graph = Graph(array_list)
+    edge_list = [[0,1],[1,2],[2,3],[2,0]]
+    graph = Graph(edge_list)
     graph.printgraph()
     graph.insert_edge([2,4])
     graph.insert_edge([2,4])
