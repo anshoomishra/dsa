@@ -14,20 +14,20 @@ class Graph:
 
 # Dijkstra's algorithm for finding the shortest path in a graph
 
-def dijkstra(graph, start):
+def dijkstra(self, start):
     # Initialize distances and priority queue
-    distances = {node: float('infinity') for node in graph.graph}
+    distances = {vertex: float('infinity') for vertex in self.graph}
     distances[start] = 0
-    priority_queue = [(0, start)]  # (distance, node)
+    priority_queue = [(0, start)]  # (distance, vertex)
 
     while priority_queue:
-        current_distance, current_node = heapq.heappop(priority_queue)
+        current_distance, current_vertex = heapq.heappop(priority_queue)
 
         # Nodes can only be added once to the priority queue
-        if current_distance > distances[current_node]:
+        if current_distance > distances[current_vertex]:
             continue
 
-        for neighbor, weight in graph.graph[current_node]:
+        for neighbor, weight in self.graph[current_vertex]:
             distance = current_distance + weight
 
             # Only consider this new path if it's better
